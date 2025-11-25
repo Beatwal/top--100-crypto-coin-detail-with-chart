@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    
+    <h1>Top 100 Crypto-Currency in <%= year %></h1>
+    
+    <table>
+      <thead>
+        <tr>
+          <th>Rank</th>
+          <th>Name</th>
+          <th>Price</th>
+          <th>24h %</th>
+          <th>Market Cap</th>
+          <th>Volume(24)</th>
+          <th>Circulating Supply</th>
+        </tr>
+      </thead>
+      <%content.forEach(element => {%>
+
+      <tbody>
+        <tr
+          class="tr"
+          onclick="window.location='coin-detail?coin=<%=element.id%>'"
+        >
+          <td><%=element.market_cap_rank%></td>
+          <td>
+            <img src="<%=element.image %>" alt="coin-image" />
+            <span class="name"><%=element.name%></span>
+          </td>
+
+          <td class="price"><%= element.current_price%></td>
+
+          <td >
+            <%if((element.price_change_percentage_24h)<0 ){%>
+            <div class="red ">
+              <span class="material-symbols-outlined">arrow_drop_down</span>
+              <span class="percent">
+
+                  <%=(element.price_change_percentage_24h).toFixed(2)+"%"%>
+              </span>
+            </div>
+
+            <% } else if((element.price_change_percentage_24h)>0){%>
+            <div class="green ">
+              <span class="material-symbols-outlined some">
+                arrow_drop_up
+              </span>
+              <span class="percent">
+
+                  <%=(element.price_change_percentage_24h).toFixed(2)+"%"%>
+              </span>
+            </div>
+            <% }else if(!(element.price_change_percentage_24h)===0){%>
+            <div class="white ">
+              
+              <span class="percent">
+                   %
+              </span>
+            </div>
+            <% }else{%> 
+                <div class="white">
+                    <span class="percent">
+  <%=(element.price_change_percentage_24h)%>
+                    </span>
+            
+
+            <% } %>
+          </td>
+          <td class="mcap"><%=element.market_cap%></td>
+          <td class="volume"><%=element.total_volume%></td>
+          <td class="supply"><%=element.circulating_supply%></td>
+        </tr>
+      </tbody>
+      <% }); %>
+    </table>
+    <!-- Via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="/js/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/stylesheets/coin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+</head>
+<body>
+    <div class="leftcontainer">
+        <div id="<%= result.id  %>" class="logoandifo">
+        <img src="<%= result.image.small  %>" alt="coin-image">
+        <p><%= result.name %></p>
+        <span><%= result.symbol.toUpperCase() %></span>
+        </div>  <!-- this is basically set coin logo(image) and Name with symbol -->
+       
+        <div class="priceupanddown">
+            <p class="price">$<%=result.market_data.current_price.usd %></p>
+            <%if(result.market_data.price_change_percentage_24h_in_currency.usd<0){%>
+                <span class="red material-symbols-outlined">arrow_drop_down</span>
+                <span class="red"><%= (result.market_data.price_change_percentage_24h_in_currency.usd).toFixed(2) %>%(24h)</span>
+
+            <% }else if(result.market_data.price_change_percentage_24h_in_currency.usd>0){ %>
+                <span class="green material-symbols-outlined">
+                            arrow_drop_up
+                        </span>
+                <span class="green"><%= (result.market_data.price_change_percentage_24h_in_currency.usd).toFixed(2) %>%(24h)</span>
+
+            <%  } else{%>
+                <span class="white">0%(24h)</span>
+            <% } %>
+
+        </div><!-- this is  set coin price change per day in percentage -->
+        <div class="marketcap">
+            <span>Market Cap</span>
+             <% if( result.market_data.market_cap.usd >=1000000000000) {%>
+             <p><%= (result.market_data.market_cap.usd/1000000000000).toFixed(2)%>T</p>
+           
+            <%}else if( result.market_data.market_cap.usd >=1000000000){%>
+                 <p><%= (result.market_data.market_cap.usd/1000000000).toFixed(2)%>B</p>
+            <%}else if( result.market_data.market_cap.usd >=1000000){%>
+                 <p><%= (result.market_data.market_cap.usd/1000000).toFixed(2)%>M</p>
+            <%}else if(result.market_data.market_cap.usd>=1000){%>
+                <p><%= (result.market_data.market_cap.usd/1000).toFixed(2)%>K</p>
+            <%}else{%>
+                <p><%= result.market_data.market_cap.usd%></p>
+            <%}%>
+            <% if(result.market_data.market_cap_change_percentage_24h<0){%>
+<span class="red material-symbols-outlined">arrow_drop_down</span>
+<span class="red"><%= (result.market_data.market_cap_change_percentage_24h).toFixed(2) %>%</span>
+
+            <%}else if(result.market_data.market_cap_change_percentage_24h>0) {%>
+<span class="green material-symbols-outlined">arrow_drop_up</span>
+<span class="green"><%= (result.market_data.market_cap_change_percentage_24h).toFixed(2) %>%</span>
+
+            <%}else{%>
+                
+<span class="white">0%</span>
+            <%}%>
+
+        </div><!-- this is  set coin marketcap change per day in percentage -->
+        <div class="volumeFdv">
+            <div class="volume">
+                <span>Volume(24)</span>
+                 <% if( result.market_data.total_volume.usd >=1000000000000) {%>
+             <p><%= (result.market_data.total_volume.usd/1000000000000).toFixed(2)%>T</p>
+           
+            <%}else if( result.market_data.total_volume.usd >=1000000000){%>
+                 <p><%= (result.market_data.total_volume.usd/1000000000).toFixed(2)%>B</p>
+            <%}else if( result.market_data.total_volume.usd>=1000000){%>
+                 <p><%= (result.market_data.total_volume.usd/1000000).toFixed(2)%>M</p>
+            <%}else if(result.market_data.total_volume.usd>=1000){%>
+                <p><%= (result.market_data.total_volume.usd/1000).toFixed(2)%>K</p>
+            <%}else{%>
+                <p><%= result.market_data.total_volume.usd%></p>
+            <%}%>
+            </div><!-- this is  set coin volume -->
+            <div class="fdv">
+                <span>FDV</span>
+                 <% if( result.market_data.fully_diluted_valuation.usd >=1000000000000) {%>
+             <p><%= (result.market_data.fully_diluted_valuation.usd/1000000000000).toFixed(2)%>T</p>
+           
+            <%}else if( result.market_data.fully_diluted_valuation.usd >=1000000000){%>
+                 <p><%= (result.market_data.fully_diluted_valuation.usd/1000000000).toFixed(2)%>B</p>
+            <%}else if( result.market_data.fully_diluted_valuation.usd>=1000000){%>
+                 <p><%= (result.market_data.fully_diluted_valuation.usd/1000000).toFixed(2)%>M</p>
+            <%}else if(result.market_data.fully_diluted_valuation.usd>=1000){%>
+                <p><%= (result.market_data.fully_diluted_valuation.usd/1000).toFixed(2)%>K</p>
+            <%}else{%>
+                <p><%= result.market_data.total_volume.usd%></p>
+            <%}%>
+            </div><!-- this is  set coin fdv -->
+        </div><!-- set coins volume and FDV -->
+        <div class="markettotalsupply">
+            <div class="marketcap">
+                <span>Vol/Mkt Cap (24h)</span>
+                <% if( result.market_data.total_volume.usd >=1000000000000) {%>
+             <p><%= (result.market_data.total_volume.usd/1000000000000).toFixed(2)%>T</p>
+           
+            <%}else if( result.market_data.total_volume.usd >=1000000000){%>
+                 <p><%= (result.market_data.total_volume.usd/1000000000).toFixed(2)%>B</p>
+            <%}else if( result.market_data.total_volume.usd>=1000000){%>
+                 <p><%= (result.market_data.total_volume.usd/1000000).toFixed(2)%>M</p>
+            <%}else if(result.market_data.total_volume.usd>=1000){%>
+                <p><%= (result.market_data.total_volume.usd/1000).toFixed(2)%>K</p>
+            <%}else{%>
+                <p><%= result.market_data.total_volume.usd%></p>
+            <%}%>
+                
+            </div><!-- set market_cap -->
+            <div class="totalsupply">
+                <span>Total supply</span>
+                <% if( result.market_data.total_supply >=1000000000000) {%>
+             <p><%= (result.market_data.total_supply/1000000000000).toFixed(2)%>T</p>
+           
+            <%}else if( result.market_data.total_supply >=1000000000){%>
+                 <p><%= (result.market_data.total_supply/1000000000).toFixed(2)%>B</p>
+            <%}else if(result.market_data.total_supply >=1000000){%>
+                 <p><%= (result.market_data.total_supply/1000000).toFixed(2)%>M</p>
+            <%}else if(result.market_data.total_supply>=1000){%>
+                <p><%= (result.market_data.total_supply/1000).toFixed(2)%>K</p>
+            <%}else{%>
+                <p><%= result.market_data.total_supply%></p>
+            <%}%>
+            </div><!-- total_supply -->
+        </div><!-- set coins market_cap and Total_supply -->
+        <div class="maxsupplycirculatingsupply">
+            <div class="maxsupply">
+                <span>Max.supply</span>
+                <% if(!result.market_data.max_supply) {%>
+                   <p class="infinity">∞</p>
+                <%}else{%>
+                     <% if( result.market_data.max_supply >=1000000000000) {%>
+             <p><%= (result.market_data.max_supply/1000000000000).toFixed(2)%>T</p>
+           
+            <%}else if( result.market_data.max_supply >=1000000000){%>
+                 <p><%= (result.market_data.max_supply/1000000000).toFixed(2)%>B</p>
+            <%}else if(result.market_data.max_supply >=1000000){%>
+                 <p><%= (result.market_data.max_supply/1000000).toFixed(2)%>M</p>
+            <%}else if(result.market_data.max_supply>=1000){%>
+                <p><%= (result.market_data.max_supply/1000).toFixed(2)%>K</p>
+            <%}else{%>
+                <p><%= result.market_data.total_supply%></p>
+            <%}%>
+                <%}%>
+            </div><!-- set maxsupply -->
+            <div class="circulating">
+                <span>Circulating supply</span>
+                <% if( result.market_data.circulating_supply >=1000000000000) {%>
+             <p><%= (result.market_data.circulating_supply/1000000000000).toFixed(2)%>T</p>
+           
+            <%}else if( result.market_data.circulating_supply >=1000000000){%>
+                 <p><%= (result.market_data.circulating_supply/1000000000).toFixed(2)%>B</p>
+            <%}else if(result.market_data.circulating_supply >=1000000){%>
+                 <p><%= (result.market_data.circulating_supply/1000000).toFixed(2)%>M</p>
+            <%}else if(result.market_data.circulating_supply>=1000){%>
+                <p><%= (result.market_data.circulating_supply/1000).toFixed(2)%>K</p>
+            <%}else{%>
+                <p><%= result.market_data.circulating_supply%></p>
+            <%}%>
+                
+            </div><!-- set circualting -->
+        </div><!-- set max_supply and circulating_supply -->
+        <div class="website">
+            <span>Website</span>
+            <div class="web">
+            <% if(result.links && result.links.homepage) {%>
+            <% (result.links.homepage).forEach(element => {%>
+                 <a href="<%= element%>" target="_blank">
+                <span class="material-symbols-outlined">language</span>
+                <span>Website</span> </a>
+                
+           <% }); %>
+           <%} else{%>
+            --No Website
+        <%}%>
+
+           </div>
+            
+
+            
+            <a href="<%= result.links.whitepaper %>" target="_blank">
+                <span class="material-symbols-outlined">
+description
+</span>
+<span>Whitepaper</span>
+            </a>
+        </div><!-- set website links-->
+        <div class="social">
+            <span>Socials</span>
+            
+            <a href="<%= result.links.subreddit_url %>" target="_blank"><img src="/images/reddit.png" alt=""></a>
+            <div class="github">
+                <%if(result.links.repos_url.github){%>
+                <%result.links.repos_url.github.forEach(element => {%>
+                    
+                    <a href="<%= element %>"  target="_blank"><img src="/images/github.png" alt=""></a>
+                        
+              <%  });  %>
+            <% }else{ %>
+                    
+                <% } %>
+                </div>
+        </div>
+        
+    </div>
+    <div class="rigthcartcontainer">
+        
+        <div class="chart-buttons">
+        <button class="day button" value="1d">24h</button>
+        <button class="button" value="1w">1W</button>
+        <button class="button" value="1m">1M</button>
+        <button class="button" value="1y">1Y</button>
+        </div>
+       <canvas id="myChart"></canvas>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/js/coinupdate.js"></script>
+</body>
+</html>

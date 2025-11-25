@@ -1,0 +1,303 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+:root {
+    --bg-dark: #0d1117;
+    --bg-card: #161b22;
+    --text-primary: #e6edf3;
+    --text-secondary: #8b949e;
+    --border-color: #30363d;
+    --accent-green: #2ea043;
+    --accent-red: #da3633;
+    --accent-blue: #58a6ff;
+    --hover-bg: #21262d;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    display: flex;
+    flex-wrap: wrap; 
+    min-height: 100vh;
+    width: 100%;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+
+.leftcontainer {
+    flex: 1 1 350px; /* Grow, Shrink, Basis */
+    background-color: var(--bg-card);
+    padding: 24px;
+    border-right: 1px solid var(--border-color);
+    max-width: 400px; /* Limit width on large screens */
+    display: flex;
+    flex-direction: column;
+    scroll-behavior: smooth;
+    gap: 20px;
+    height: 100vh;
+    overflow-y: auto; /* Scroll if content gets too long */
+    position: sticky;
+    top: 0;
+}
+.leftcontainer::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+}
+
+
+/* Right Container (Chart) - Note: Keeping your typo 'rigth' */
+.rigthcartcontainer {
+    flex: 2 1 600px; /* Takes up remaining space, wraps if < 600px */
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-dark);
+}
+
+/* =========================================
+   3. Component Styling (Left Container)
+   ========================================= */
+
+/* Header: Logo, Name, Symbol */
+.logoandifo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.logoandifo img {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.logoandifo p {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.logoandifo span {
+    background-color: var(--hover-bg);
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+/* Price Section */
+.priceupanddown {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-top: -10px;
+}
+
+.price {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* Color Helpers & Icons */
+
+
+.material-symbols-outlined {
+    font-size: 1.2rem;
+    vertical-align: middle;
+}
+
+/* Data Rows (Market Cap, Vol, Supply) */
+.marketcap, 
+.volumeFdv, 
+.markettotalsupply, 
+.maxsupplycirculatingsupply {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Handle nested flex rows for Vol/FDV and Supply sections */
+.volumeFdv, 
+.markettotalsupply, 
+.maxsupplycirculatingsupply {
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.volumeFdv > div, 
+.markettotalsupply > div, 
+.maxsupplycirculatingsupply > div {
+    flex: 1;
+}
+
+/* Data Labels and Values */
+.leftcontainer span {
+    display: block;
+    font-size: 0.85rem;
+    margin-bottom: 4px;
+}
+
+.leftcontainer p {
+    font-size: 1rem;
+    font-weight: 600;
+    /* color: var(--text-primary); */
+    display: inline-block;
+}
+
+.infinity {
+    font-size: 1.2rem;
+}
+
+/* Website & Social Links */
+.website, .social {
+    margin-top: 15px;
+}
+.web{
+  margin: 10px;
+}
+
+.website > span, .social > span {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+}
+
+.web, .social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.website a, .social a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: var(--hover-bg);
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    color: var(--text-primary);
+    transition: background 0.2s ease;
+    border: 1px solid transparent;
+}
+
+.website a:hover, .social a:hover {
+    background-color: var(--border-color);
+    border-color: var(--text-secondary);
+}
+
+.website a .material-symbols-outlined {
+    font-size: 1rem;
+}
+
+.social img {
+    width: 18px;
+    height: 18px;
+    filter: invert(1); /* Makes black icons white for dark mode */
+}
+
+/* =========================================
+   4. Component Styling (Right Container / Chart)
+   ========================================= */
+
+.chart-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.button {
+    background-color: var(--hover-bg);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+    padding: 6px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: all 0.2s ease;
+}
+
+.button:hover {
+    background-color: var(--border-color);
+    color: var(--text-primary);
+}
+.day:focus{
+     background-color: var(--accent-blue);
+    color: #fff;
+    border-color: var(--accent-blue);
+}
+.button:active, .button:focus , .button.active{
+    background-color: var(--accent-blue);
+    color: #fff;
+    border-color: var(--accent-blue);
+}
+
+/* Canvas responsive sizing */
+canvas#myChart {
+    width: 100% !important;
+    height: auto !important;
+    max-height: 600px;
+    background: radial-gradient(circle at center, #161b22 0%, #0d1117 100%);
+    border-radius: 12px;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+}
+
+
+/* =========================================
+   5. Responsive Design (Mobile)
+   ========================================= */
+
+@media screen and (max-width: 900px) {
+    body {
+        flex-direction: column;
+    }
+
+    .leftcontainer {
+        max-width: 100%;
+        height: auto;
+        position: relative;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .rigthcartcontainer {
+        padding: 15px;
+        flex: auto;
+    }
+
+    .price {
+        font-size: 1.8rem;
+    }
+    
+    .chart-buttons {
+        justify-content: flex-start;
+        overflow-x: auto;
+    }
+}
+.green { color: var(--accent-green); }
+.red { color: var(--accent-red); }
+.white { color: var(--text-secondary); }
